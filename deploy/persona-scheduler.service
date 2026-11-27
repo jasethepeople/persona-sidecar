@@ -1,0 +1,19 @@
+[Unit]
+Description=persona-engine scheduler
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ubuntu/persona-engine
+ExecStart=/usr/bin/python3 -m persona_engine.cli serve
+Restart=always
+RestartSec=3
+MemoryHigh=160M
+MemoryMax=256M
+CPUQuota=60%
+TasksMax=64
+LimitNOFILE=256
+EnvironmentFile=/home/ubuntu/persona-engine/.env
+
+[Install]
+WantedBy=default.target
